@@ -1,17 +1,102 @@
-# twenty_four
 
-A new Flutter project.
+# 스물네:조각
 
-## Getting Started
+24절기를 따라 계절의 변화를 발견하고 일상의 순간을 기록하는 웹 서비스
 
-This project is a starting point for a Flutter application.
+## 1. 프로젝트 주제 및 기획 의도
 
-A few resources to get you started if this is your first Flutter project:
+스물네:조각은 한국천문연구원의 24절기 정보를 기반으로 계절의 흐름을 확인하고, 일상과 추억을 기록할 수 있는 웹 서비스이다.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+단순한 절기 정보 조회를 넘어 계절별 미션, 관심 절기, D-Day, 일기 및 기록 통계 기능을 제공함으로써 사용자가 일상 속 계절의 변화를 경험할 수 있도록 기획하였다.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 활용 공공데이터
+
+- API 명칭: 한국천문연구원_특일 정보
+- 활용 기능: 24절기 정보 조회
+- 제공기관: 한국천문연구원
+- 데이터 형식: XML
+- 출처: https://www.data.go.kr/data/15012690/openapi.do
+
+## 2. 기능 및 구성
+
+### 주요 기능
+
+| 기능 | 설명 |
+|---|---|
+| 회원가입 및 로그인 | Firebase Authentication을 활용한 이메일 기반 회원 관리 |
+| 절기 캘린더 | 공공데이터 API를 활용한 월별 절기 정보 조회 |
+| 절기 상세 정보 | 절기의 명칭, 한자, 날짜 및 특징 제공 |
+| D-Day | 현재 절기와 다음 절기 및 관심 절기까지 남은 일수 표시 |
+| 계절별 테마 | 현재 계절에 따라 페이지의 색상 팔레트 자동 변경 |
+| 계절 미션 | 절기별 미션 제공 및 완료 여부 관리 |
+| 날짜별 기록 | 일기 및 메모 작성, 조회, 수정, 삭제 |
+| 관심 절기 | 관심 절기 등록, 해제 및 일정 확인 |
+| 연도별 기록 | 연도에 따른 작성 기록 조회 |
+| 기록 통계 | 계절별 기록 개수 및 미션 달성률 표시 |
+
+### 화면 구성
+
+- 로그인 및 회원가입
+- 캘린더
+- 계절 미션
+- 나의 기록
+
+### 디자인
+
+봄은 분홍색, 여름은 초록색, 가을은 갈색, 겨울은 하늘색을 대표 색상으로 사용하였다.
+
+캘린더에서 현재 절기 기간, 오늘 날짜, 선택 날짜, 다음 절기를 서로 다른 색상과 테두리로 구분하여 정보의 가독성을 높였다.
+
+### 기술 스택
+
+| 분류 | 사용 기술 |
+|---|---|
+| Frontend | Flutter Web, Dart |
+| Authentication | Firebase Authentication |
+| Database | Cloud Firestore |
+| Open API | 한국천문연구원 특일 정보 API |
+| Deployment | GitHub Pages, GitHub Actions |
+| Development Tool | Visual Studio Code |
+
+### 폴더 구조
+
+    twenty_four/
+    ├── lib/
+    │   ├── main.dart
+    │   ├── auth_page.dart
+    │   ├── home_page.dart
+    │   ├── firebase_options.dart
+    │   ├── solar_term_api.dart
+    │   └── season_data.dart
+    ├── web/
+    ├── .github/
+    │   └── workflows/
+    │       └── deploy.yml
+    ├── pubspec.yaml
+    └── README.md
+
+## 3. 트러블 슈팅
+
+### API 인증키 및 데이터 처리
+
+공공데이터 API 호출 시 인증키의 중복 인코딩을 방지하기 위해 일반 인증키(Decoding)와 Uri.https()를 사용하였다. XML 응답에서 절기 명칭과 날짜를 추출하고 날짜순으로 정렬하도록 구성하였다.
+
+### 캘린더 디자인 개선
+
+현재 절기 기간, 오늘 날짜, 선택한 날짜의 강조 방식이 명확하게 구분되도록 배경색과 테두리 적용 조건을 수정하였다. 날짜별 기록 존재 여부를 작은 점으로 표시하도록 구현하였다.
+
+### Firebase 데이터 관리
+
+사용자의 UID를 기준으로 개인별 데이터를 저장하고, Firestore 보안 규칙을 적용하여 다른 사용자의 기록에 접근할 수 없도록 구성하였다.
+
+### Flutter Web 배포 경로
+
+GitHub Pages의 저장소 하위 경로에서 웹앱이 실행될 수 있도록 Flutter Web 빌드 시 base-href를 설정하였다. GitHub Actions Secret을 사용해 공개 소스코드에 공공데이터 인증키를 직접 작성하지 않도록 구성하였다. 다만 브라우저에서 직접 API를 호출하므로 배포된 웹에서 인증키가 노출될 수 있다는 한계가 있다.
+
+## 4. 프로젝트 회고
+
+이번 프로젝트를 통해 Flutter Web, 공공데이터 API, Firebase를 하나의 서비스로 연동하고 GitHub Pages에 배포하는 과정을 경험하였다.
+
+특히 공공데이터를 단순히 조회하는 것에서 나아가 D-Day 계산, 계절별 미션 및 기록 관리 기능과 연계하여 활용할 수 있었다.
+
+향후에는 사진 기록 기능, 절기별 알림 기능 및 모바일 환경에 최적화된 디자인을 추가하고 싶다.
