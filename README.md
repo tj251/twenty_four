@@ -57,9 +57,12 @@
 |---|---|
 | ![봄](screenshots/spring.png) | ![여름](screenshots/summer.png) |
 
-| 가을 | 겨울 |
-|---|---|
-| ![가을](screenshots/autumn.png) | ![겨울] 현재 테마 |
+| 가을 |
+|---|
+| ![가을](screenshots/autumn.png) |
+| 겨울 |
+|---|
+| 현재 적용된 테마 |
 
 ### 기술 스택
 
